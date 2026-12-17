@@ -42,4 +42,4 @@ NegBinRegMFVB_FixedEffect <-function(y,X,sigmaBetaHYP,kappaAtoms,
               ))
 }
 
-############ End of NegBinRegMFVB_MM ###########
+############ End of NegBinRegMFVB_FixedEffect ###########
