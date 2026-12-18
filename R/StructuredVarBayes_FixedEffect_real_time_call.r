@@ -62,7 +62,7 @@ StructuredVarBayes_FixedEffect_real_time_call <- function(y_stream, X_stream, n_
               c_square_mu                = InnerObj$c_square_mu,
               sum_y                      = InnerObj$sum_y,
               XTalphaX 			             = InnerObj$XTalphaX,
- 	            XTalpha			               = InnerObj$XTalpha
+              XTalpha			               = InnerObj$XTalpha
 ))
 }
 ################### END OF StructuredVarBayes_FixedEffect_real_time_call ###################
