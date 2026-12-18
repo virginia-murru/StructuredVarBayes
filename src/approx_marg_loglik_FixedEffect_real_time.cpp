@@ -1,3 +1,7 @@
+/********************* approx_marg_loglik_FixedEffect_real_time **********************/
+/***LAST MODIFIED 18/12/2026****/
+
+
 #include <RcppArmadillo.h>
 #include "approx_marg_loglik_FixedEffect_real_time.h"
 
@@ -36,3 +40,4 @@ double approx_marg_loglik_FixedEffect_real_time(
  
   return ans;
 }
+/************ END OF approx_marg_loglik_FixedEffect_real_time *********/
