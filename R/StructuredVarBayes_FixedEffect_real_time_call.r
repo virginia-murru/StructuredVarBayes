@@ -1,4 +1,4 @@
-#### R function suitable to call for real time updates
+########################### R function StructuredVarBayes_FixedEffect_real_time_call #####################
 # CALL TO THE CPP FUNCTION
 # Last changed: 03/12/2026
 
@@ -7,26 +7,25 @@ StructuredVarBayes_FixedEffect_real_time_call <- function(y_stream, X_stream, n_
                                                           sigmaBetaHYP, maxiter, toler){
   
   numKappaAtoms <- length(kappaAtoms)
-  iw <- 1:n_warm
-  is <- (n_warm + 1):length(y_stream)
-  X  <- X_stream[iw, , drop = FALSE]
-  yw <- y_stream[iw]
+  n <- length(y_stream)
+  X  <- X_stream[1:n_warm, ]
+  y_warm <- y_stream[1:n_warm]
   p  <- ncol(X)
   
-  WarmObj <- NegBinRegMFVB_FixedEffect(yw, X, sigmaBetaHYP, kappaAtoms, maxiter, toler)
+  WarmObj <- NegBinRegMFVB_FixedEffect(y_warm, X, sigmaBetaHYP, kappaAtoms, maxiter, toler)
   
   mu.q.beta    <- WarmObj$mu.q.beta
   sigma.q.beta <- WarmObj$sigma.q.beta
-  mu.q.alpha   <- WarmObj$mu.q.alpha[iw, , drop = FALSE]    # n_warm x K
-  c.q.alpha    <- WarmObj$c.q.alpha[iw, , drop = FALSE]     # n_warm x K
+  mu.q.alpha   <- WarmObj$mu.q.alpha[iw, , drop = FALSE]    
+  c.q.alpha    <- WarmObj$c.q.alpha[iw, , drop = FALSE]     
   
-  Xty <- crossprod(X, yw)
+  Xty <- crossprod(X, y_warm)
   Xt1 <- matrix(colSums(X), p, 1)
-  sum_y <- sum(yw)
+  sum_y <- sum(y_warm)
   
-  sum_lgamma_y_kappa <- sapply(kappaAtoms, function(kappa) sum(lgamma(yw + kappa)))
-  y_log_cosh   <- sapply(1:numKappaAtoms, function(k) sum(yw *log(cosh(0.5*c.q.alpha[, k]))))
-  sum_log_cosh <- sapply(1:numKappaAtoms, function(k) sum(log(cosh(0.5*(c.q.alpha[, k])))))
+  sum_lgamma_y_kappa <- sapply(kappaAtoms, function(kappa) sum(lgamma(y_warm + kappa)))
+  y_log_cosh         <- sapply(1:numKappaAtoms, function(k) sum(y_warm *log(cosh(0.5*c.q.alpha[, k]))))
+  sum_log_cosh       <- sapply(1:numKappaAtoms, function(k) sum(log(cosh(0.5*(c.q.alpha[, k])))))
   
   XTalphaX <- array(NA, dim = c(p, p, numKappaAtoms))
   for (k in 1:numKappaAtoms) XTalphaX[, , k] <- crossprod(X, X * mu.q.alpha[, k])
@@ -37,12 +36,15 @@ StructuredVarBayes_FixedEffect_real_time_call <- function(y_stream, X_stream, n_
   sum_mu_alpha_c2 <- colSums(mu.q.alpha * c.q.alpha^2)
   
   InnerObj <- StructuredVarBayes_FixedEffect_real_time_inner(
-    y_stream[is], n_warm, X_stream[is, , drop = FALSE],
+    y_stream[(n_warm + 1):n], 
+    n_warm, X_stream[(n_warm + 1):n,],
     Xty, Xt1,
     sum_lgamma_y_kappa, y_log_cosh, sum_log_cosh,
-    c.q.alpha[n_warm, ], sum_y,
+    c.q.alpha[n_warm,], sum_y,
     XTalphaX, XTalpha,
-    kappaAtoms, sigma.q.beta, mu.q.beta, sigmaBetaHYP,
+    kappaAtoms, 
+    sigma.q.beta, mu.q.beta,
+    sigmaBetaHYP,
     sum_mu_alpha, sum_mu_alpha_c2)
   
   return(list(approx.marg.loglik         = as.vector(InnerObj$approx.marg.loglik),
@@ -51,7 +53,7 @@ StructuredVarBayes_FixedEffect_real_time_call <- function(y_stream, X_stream, n_
               sigma.q.beta               = InnerObj$sigma.q.beta,
               XTy                        = InnerObj$XTy,
               XT1                        = InnerObj$XT1,
-              c.q.alpha                  = t(InnerObj$c.q.alpha[, -1, drop = FALSE]),
+              c.q.alpha                  = t(InnerObj$c.q.alpha[, -1]),
               mu.q.alpha                 = t(InnerObj$mu.q.alpha),
               y_log_cosh                 = InnerObj$y_log_cosh,
               sum_log_cosh               = InnerObj$sum_log_cosh,
@@ -59,7 +61,8 @@ StructuredVarBayes_FixedEffect_real_time_call <- function(y_stream, X_stream, n_
               sum_alpha                  = InnerObj$sum_alpha,
               c_square_mu                = InnerObj$c_square_mu,
               sum_y                      = InnerObj$sum_y,
-              XTalphaX 			 = InnerObj$XTalphaX,
- 	      XTalpha			 = InnerObj$XTalpha
+              XTalphaX 			             = InnerObj$XTalphaX,
+ 	            XTalpha			               = InnerObj$XTalpha
 ))
 }
+################### END OF StructuredVarBayes_FixedEffect_real_time_call ###################
