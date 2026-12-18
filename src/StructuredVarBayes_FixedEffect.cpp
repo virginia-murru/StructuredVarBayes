@@ -1,4 +1,4 @@
-/********************* C++ function StructuredVarBayes **********************/
+/********************* C++ function StructuredVarBayes_FixedEffect **********************/
 
 /* structured mean field variational bayes algorithm to compute the optimal approximate distributions for the fixed effect model parameters under product restriction*/
 
@@ -127,4 +127,4 @@ Rcpp::List StructuredVarBayes_FixedEffect(arma::vec y,
 }
 
 
-/***************** End of StructuredVarBayes ****************/
+/***************** End of StructuredVarBayes_FixedEffect ****************/
