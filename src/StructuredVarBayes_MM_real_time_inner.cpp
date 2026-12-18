@@ -82,7 +82,7 @@ Rcpp::List StructuredVarBayes_MM_real_time_inner(arma::vec y_stream,
     for(int yy=0; yy < n; yy++){
             
         y = y_stream(yy);
-        C = C_stream.row(yy).t(); /* in this way C is a column vector*/
+        C = C_stream.row(yy).t(); 
             
         CTy = CTy + C * y;
             
@@ -152,7 +152,16 @@ Rcpp::List StructuredVarBayes_MM_real_time_inner(arma::vec y_stream,
             sum_log_cosh(ikappa) = sum_log_cosh(ikappa) +log(cosh(0.5*c_q_alpha));
         
             
-            c_square_mu(ikappa) = c_square_mu(ikappa) + mu_q_alpha* c_q_alpha*c_q_alpha;                  trace_sigma_alpha(ikappa) = accu(sigma_q_beta_u.slice(ikappa) % CTalphaC.slice(ikappa));                  Xmu_alpha(ikappa) = arma::dot(mu_q_beta_u.col(ikappa), CTalpha.col(ikappa));                  mu_alpha_square(ikappa)=arma::dot(mu_q_beta_u.col(ikappa).t() * CTalphaC.slice(ikappa) , mu_q_beta_u.col(ikappa));                  sum_alpha(ikappa)= sum_alpha(ikappa)+ mu_q_alpha;      
+            c_square_mu(ikappa) = c_square_mu(ikappa) + mu_q_alpha* c_q_alpha*c_q_alpha;
+      
+            trace_sigma_alpha(ikappa) = accu(sigma_q_beta_u.slice(ikappa) % CTalphaC.slice(ikappa));
+      
+            Xmu_alpha(ikappa) = arma::dot(mu_q_beta_u.col(ikappa), CTalpha.col(ikappa));
+      
+            mu_alpha_square(ikappa)=arma::dot(mu_q_beta_u.col(ikappa).t() * CTalphaC.slice(ikappa) , mu_q_beta_u.col(ikappa));
+      
+            sum_alpha(ikappa)= sum_alpha(ikappa)+ mu_q_alpha;
+      
           
                 
             approx_marg_logl(ikappa)=approx_marg_loglik_MM_real_time(y,
@@ -175,7 +184,9 @@ Rcpp::List StructuredVarBayes_MM_real_time_inner(arma::vec y_stream,
                                                                      sum_log_cosh(ikappa),
                                                                      s_square_sigma,
                                                                      c_square_mu(ikappa),
-                                                                     trace_sigma_alpha(ikappa),                                                                     mu_alpha_square(ikappa),                                                                     sum_alpha(ikappa),     
+                                                                     trace_sigma_alpha(ikappa),
+                                                                     mu_alpha_square(ikappa),
+                                                                     sum_alpha(ikappa),     
                                                                      Xmu_alpha(ikappa));
             
             approx_marg_loglik_stream(ikappa,yy) = approx_marg_logl(ikappa);
