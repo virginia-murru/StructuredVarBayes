@@ -1,4 +1,5 @@
 /********************* StructuredVarBayes_FixedEffect_real_time_inner **********************/
+/***LAST MODIFIED 18/12/2026****/
 #include <RcppArmadillo.h>
 #include "approx_marg_loglik_FixedEffect_real_time.h"
 // [[Rcpp::depends(RcppArmadillo)]]
