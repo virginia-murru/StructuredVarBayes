@@ -1,5 +1,5 @@
 
-########## R function: NegBinRegMFVB_MM #########
+########## R function: NegBinRegMFVB_MixedModel #########
 
 # For carrying out mean field variational Bayesian
 # inference, via the Murru-Wand approach, for
@@ -8,7 +8,7 @@
 
 # Last changed: 06/03/2025
 
-NegBinRegMFVB_MM <-function(y,X,Z,sigmaBetaHYP,kappaAtoms,s_square_sigma, kappa_l,
+NegBinRegMFVB_MixedModel <-function(y,X,Z,sigmaBetaHYP,kappaAtoms,s_square_sigma, kappa_l,
                          maxIter=100,toler=0.00000001)
 {
   
@@ -48,4 +48,4 @@ NegBinRegMFVB_MM <-function(y,X,Z,sigmaBetaHYP,kappaAtoms,s_square_sigma, kappa_
               ))
 }
 
-############ End of NegBinRegMFVB_MM ###########
+############ End of NegBinRegMFVB_MixedModel ###########
