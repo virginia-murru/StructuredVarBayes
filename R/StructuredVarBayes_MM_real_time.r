@@ -1,3 +1,5 @@
+########## R function: StructuredVarBayes_MM_real_time #########
+
 #### R function suitable to call for real time updates
 #CALL TO THE CPP FUNCTION
 
@@ -38,9 +40,13 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
   for(i in 1:numKappaAtoms) CTalphaC[,,i]<- t(C) %*% diag(as.vector(mu.q.alpha[1:n_warm,i])) %*% C
   CTalpha<- sapply(1:numKappaAtoms, function(ikappa) t(C) %*% mu.q.alpha[1:n_warm,ikappa])
   
-  c_square_mu<-sapply(1:numKappaAtoms, function(ikappa)      sum(c.q.alpha[1:n_warm,ikappa]^2*mu.q.alpha[1:n_warm,ikappa]))
-  sum.alpha<-sapply(1:numKappaAtoms, function(ikappa) sum(mu.q.alpha[1:n_warm,ikappa]))    
-  sum.lgamma.y.kappa<-sapply(kappaAtoms, function(kappa) sum(lgamma(y_stream[1:n_warm]+kappa)))    
+  c_square_mu<-sapply(1:numKappaAtoms, function(ikappa)
+      sum(c.q.alpha[1:n_warm,ikappa]^2*mu.q.alpha[1:n_warm,ikappa]))
+
+  sum.alpha<-sapply(1:numKappaAtoms, function(ikappa) sum(mu.q.alpha[1:n_warm,ikappa]))
+    
+  sum.lgamma.y.kappa<-sapply(kappaAtoms, function(kappa) sum(lgamma(y_stream[1:n_warm]+kappa)))
+    
   InnerObj<-StructuredVarBayes_MM_real_time_inner(y_stream[(n_warm+1):length(y_stream)],
       cbind(X,Z)[(n_warm+1):length(y_stream),],
       n_warm,
@@ -61,7 +67,8 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
       sigmaBetaHYP,
       s_square_sigma,
       kappa_l,
-      c_square_mu,       sum.alpha)
+      c_square_mu, 
+      sum.alpha)
       
   
   return(list(approx.marg.loglik=as.vector(InnerObj$approx.marg.loglik),
@@ -88,7 +95,7 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
               sum_y=InnerObj$sum_y,
               stopTypes=WarmObj$stopTypes
               ))
-    
+    ################## end of StructuredVarBayes_MM_real_time.R #######################
          
   
 }
