@@ -34,17 +34,17 @@ NegBinRegMFVB_MixedModel <-function(y,X,Z,sigmaBetaHYP,kappaAtoms,s_square_sigma
   
   # Return the finalised object:
   
-  return(list(mu.q.beta.u=innerObj$mu.q.beta.u,
-              sigma.q.beta.u=innerObj$sigma.q.beta.u,
-              approxLogML=approxmargLogML,
-              stopTypes=as.vector(innerObj$stopTypes),
-              logMLpaths=logMLpathsList,
-              mu.q.alpha=innerObj$mu.q.alpha,
-              c.q.alpha=innerObj$c.q.alpha,
-              mu.q.one.over.sigma=innerObj$mu.q.one.over.sigma,
-              mu.q.one.over.a=innerObj$mu.q.one.over.a,
-              B.q.sigma=innerObj$B.q.sigma,
-              B.q.a=innerObj$B.q.a
+  return(list(mu.q.beta.u           =innerObj$mu.q.beta.u,
+              sigma.q.beta.u        =innerObj$sigma.q.beta.u,
+              approxLogML           =approxmargLogML,
+              stopTypes             =as.vector(innerObj$stopTypes),
+              logMLpaths            =logMLpathsList,
+              mu.q.alpha            =innerObj$mu.q.alpha,
+              c.q.alpha             =innerObj$c.q.alpha,
+              mu.q.one.over.sigma   =innerObj$mu.q.one.over.sigma,
+              mu.q.one.over.a       =innerObj$mu.q.one.over.a,
+              B.q.sigma             =innerObj$B.q.sigma,
+              B.q.a                 =innerObj$B.q.a
               ))
 }
 
