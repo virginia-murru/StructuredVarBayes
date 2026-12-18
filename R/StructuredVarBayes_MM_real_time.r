@@ -95,7 +95,7 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
               sum_y=InnerObj$sum_y,
               stopTypes=WarmObj$stopTypes
               ))
-    ################## end of StructuredVarBayes_MM_real_time.R #######################
+    ################## end of StructuredVarBayes_MM_real_time #######################
          
   
 }
