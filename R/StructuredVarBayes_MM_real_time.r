@@ -80,8 +80,7 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
               B.q.sigma                         =InnerObj$B.q.sigma,
               B.q.a                             =InnerObj$B.q.a,
               mu.q.alpha                        =t(InnerObj$mu.q.alpha),
-              mu.q.alphaWarm                    =(WarmObj$mu.q.alpha),
-              c.q.alpha                         =t(InnerObj$c.q.alpha[,-ncol(InnerObj$c.q.alpha)]),
+              c.q.alpha                         =t(InnerObj$c.q.alpha[,-1]),
               mu.q.one.over.sigma               =InnerObj$mu.q.one.over.sigma,
               mu.q.one.over.a                   =InnerObj$mu.q.one.over.a,
               CTy                               =InnerObj$CTy,
@@ -92,7 +91,6 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
               sum_log_cosh                      =InnerObj$sum_log_cosh,
               sum_lgamma_y_kappa                =InnerObj$sum_lgamma_y_kappa,
               sum_y                             =InnerObj$sum_y,
-              stopTypes                         =WarmObj$stopTypes
               ))
     ################## end of StructuredVarBayes_MM_real_time #######################
          
