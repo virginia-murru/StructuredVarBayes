@@ -6,7 +6,7 @@
 # Last changed: 17/12/2026
 
 StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,sigmaBetaHYP,
-                                          a_prior, kappa_l, maxiter, toler){
+                                          s_square_sigma, kappa_l, maxiter, toler){
   
 
  
@@ -14,7 +14,7 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
   
   WarmObj<-NegBinRegMFVB_MM(y_stream[1:n_warm],X[1:n_warm,],
                                          Z[1:n_warm,],sigmaBetaHYP,kappaAtoms,
-                                         a_prior, kappa_l,maxiter,toler)
+                                         s_square_sigma, kappa_l,maxiter,toler)
   
   
   mu.q.beta.u<-WarmObj$mu.q.beta.u
@@ -31,13 +31,13 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
   
   Cty <- t(C) %*% (y_stream[1:n_warm])
   
-  Ct1<- matrix(colSums(C),ncZ+p,1)
+  Ct1<- matrix(colSums(C),ncol(C),1)
   
   y_log_cosh<-sapply(1:numKappaAtoms, function(ikappa) y_stream[1:n_warm] %*% log(cosh(0.5*c.q.alpha[,ikappa])))
   
   sum_log_cosh<-sapply(1:numKappaAtoms, function(ikappa) sum(log(cosh(0.5*c.q.alpha[,ikappa]))))
   
-  for(i in 1:numKappaAtoms) CTalphaC[,,i]<- t(C) %*% diag(as.vector(mu.q.alpha[1:n_warm,i])) %*% C
+  for(i in 1:numKappaAtoms) CTalphaC[,,i]<- crossprod(C*(as.vector(mu.q.alpha[1:n_warm,i])), C)
   CTalpha<- sapply(1:numKappaAtoms, function(ikappa) t(C) %*% mu.q.alpha[1:n_warm,ikappa])
   
   c_square_mu<-sapply(1:numKappaAtoms, function(ikappa)
@@ -90,7 +90,7 @@ StructuredVarBayes_MM_real_time_call<-function(y_stream,X,Z,n_warm,kappaAtoms,si
               y_log_cosh                        =InnerObj$y_log_cosh,
               sum_log_cosh                      =InnerObj$sum_log_cosh,
               sum_lgamma_y_kappa                =InnerObj$sum_lgamma_y_kappa,
-              sum_y                             =InnerObj$sum_y,
+              sum_y                             =InnerObj$sum_y
               ))
     ################## end of StructuredVarBayes_MM_real_time #######################
          
