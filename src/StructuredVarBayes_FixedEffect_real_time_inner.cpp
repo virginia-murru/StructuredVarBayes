@@ -9,22 +9,22 @@
 
 Rcpp::List StructuredVarBayes_FixedEffect_real_time_inner(arma::vec y_stream, 
                                                           int n_warm,
- 							  arma::mat X_stream,
-    							  arma::vec XTy, 
-							  arma::vec XT1,
-    						   	  arma::vec sum_lgamma_y_kappa, 
-							  arma::vec y_log_cosh, 
-						       	  arma::vec sum_log_cosh,
-    							  arma::vec c_q_alpha_warm, 
-							  double sum_y,
-    							  arma::cube XTalphaX,        
- 				  			  arma::mat  XTalpha,   
-   							  arma::vec kappaAtoms,
-						          arma::cube sigma_q_beta, 
-    							  arma::mat  mu_q_beta,
-    							  double sigmaBetaHYP,
-    							  arma::vec sum_alpha,
-    							  arma::vec c_square_mu){ 
+ 							  							  arma::mat X_stream,
+    													  arma::vec XTy, 
+														  arma::vec XT1,
+    												   	  arma::vec sum_lgamma_y_kappa, 
+														  arma::vec y_log_cosh, 
+												       	  arma::vec sum_log_cosh,
+    													  arma::vec c_q_alpha_warm, 
+														  double sum_y,
+    													  arma::cube XTalphaX,        
+ 											  			  arma::mat  XTalpha,   
+   														  arma::vec kappaAtoms,
+												          arma::cube sigma_q_beta, 
+    													  arma::mat  mu_q_beta,
+    													  double sigmaBetaHYP,
+    													  arma::vec sum_alpha,
+    													  arma::vec c_square_mu){ 
   
   int numKappaAtoms= kappaAtoms.n_elem;
   int n = y_stream.n_elem;
@@ -92,17 +92,25 @@ Rcpp::List StructuredVarBayes_FixedEffect_real_time_inner(arma::vec y_stream,
         
             sum_log_cosh(ikappa) = sum_log_cosh(ikappa) +log(cosh(0.5*c_q_alpha));
             
-            c_square_mu(ikappa) = c_square_mu(ikappa) + mu_q_alpha* c_q_alpha*c_q_alpha;                  trace_sigma_alpha(ikappa) = accu(sigma_q_beta.slice(ikappa) % 
-                                        XTalphaX.slice(ikappa));                  Xmu_alpha(ikappa) = arma::dot(mu_q_beta.col(ikappa), XTalpha.col(ikappa));                  mu_alpha_square(ikappa)=arma::dot(mu_q_beta.col(ikappa).t() *
-                                    XTalphaX.slice(ikappa) , mu_q_beta.col(ikappa));                  sum_alpha(ikappa)= sum_alpha(ikappa)+ mu_q_alpha;
+            c_square_mu(ikappa) = c_square_mu(ikappa) + mu_q_alpha* c_q_alpha*c_q_alpha;
+      
+            trace_sigma_alpha(ikappa) = accu(sigma_q_beta.slice(ikappa) % 
+                                        XTalphaX.slice(ikappa));
+      
+            Xmu_alpha(ikappa) = arma::dot(mu_q_beta.col(ikappa), XTalpha.col(ikappa));
+      
+            mu_alpha_square(ikappa)=arma::dot(mu_q_beta.col(ikappa).t() *
+                                    XTalphaX.slice(ikappa) , mu_q_beta.col(ikappa));
+      
+            sum_alpha(ikappa)= sum_alpha(ikappa)+ mu_q_alpha;
 
             approx_marg_logl(ikappa)= approx_marg_loglik_FixedEffect_real_time(n+yy+1,
 								kappa,
 								sigsqBetaHYP,
 								mu_q_beta.col(ikappa),
 								sigma_q_beta.slice(ikappa),
-				       			  	sum_lgamma_y_kappa(ikappa), 									                                        XTy, XT1, sum_y,
-					  		        y_log_cosh(ikappa),
+				       			sum_lgamma_y_kappa(ikappa), 									                                        XTy, XT1, sum_y,
+					  		    y_log_cosh(ikappa),
 								sum_log_cosh(ikappa),
 								trace_sigma_alpha(ikappa),
     							Xmu_alpha(ikappa),
