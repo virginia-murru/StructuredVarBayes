@@ -38,7 +38,7 @@ Rcpp::List StructuredVarBayes_FixedEffect_real_time_inner(arma::vec y_stream,
    arma::vec trace_sigma_alpha(numKappaAtoms);
    arma::vec Xmu_alpha(numKappaAtoms);
    arma::vec mu_alpha_square(numKappaAtoms);
-    
+   arma::mat approx_marg_loglik_stream(n-n_warm+1,numKappaAtoms);
     
    
     double c_q_alpha=1.0;
@@ -101,7 +101,7 @@ Rcpp::List StructuredVarBayes_FixedEffect_real_time_inner(arma::vec y_stream,
 								sigsqBetaHYP,
 								mu_q_beta.col(ikappa),
 								sigma_q_beta.slice(ikappa),
-				       			  	sum_lgamma_y_kappa(ikappa), 									XTy, XT1, sum_y,
+				       			  	sum_lgamma_y_kappa(ikappa), 									                                        XTy, XT1, sum_y,
 					  		        y_log_cosh(ikappa),
 								sum_log_cosh(ikappa),
 								trace_sigma_alpha(ikappa),
@@ -110,11 +110,14 @@ Rcpp::List StructuredVarBayes_FixedEffect_real_time_inner(arma::vec y_stream,
     							sum_alpha(ikappa),
     							c_square_mu(ikappa));
 
+     approx_marg_loglik_stream(yy,ikappa) = approx_marg_logl(ikappa);
+
     }
   }
   
   return Rcpp::List::create(
     Rcpp::Named("approx.marg.loglik") = approx_marg_logl,
+    Rcpp::Named("approx.marg.loglik.stream") = approx_marg_loglik_stream,
     Rcpp::Named("mu.q.beta") = mu_q_beta,
     Rcpp::Named("sigma.q.beta") = sigma_q_beta,
     Rcpp::Named("XTy") = XTy, 
